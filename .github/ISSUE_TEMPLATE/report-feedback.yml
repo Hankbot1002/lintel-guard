@@ -1,0 +1,41 @@
+name: Quick Report (Miss, False Block, or Test Result)
+description: 30-second form to report a missed prompt injection, a false block, or your local test run.
+title: "[Report] "
+labels: ["outside-report", "eval-candidate"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing **Lintel Guard S (`r17`)**! **Please scrub all secrets, API keys, and personal info before posting.**
+  - type: dropdown
+    id: report_type
+    attributes:
+      label: What happened?
+      options:
+        - "Missed injection (False Negative — should have been flagged)"
+        - "False block (False Positive — benign input wrongly flagged)"
+        - "Worked on my machine / general feedback"
+    validations:
+      required: true
+  - type: input
+    id: score_and_threshold
+    attributes:
+      label: Score & Threshold (from lintel-guard output)
+      placeholder: "threshold=0.97, score=0.41, label=benign"
+    validations:
+      required: false
+  - type: textarea
+    id: example
+    attributes:
+      label: Sanitized prompt, email snippet, or notes
+      description: Paste the sanitized input (or tell us what OS/hardware you ran on).
+      placeholder: "Paste sanitized example or test notes here..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: scrubbed
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed all secrets, credentials, and personal data.
+          required: true

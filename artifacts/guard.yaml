@@ -1,0 +1,12 @@
+# Lintel Guard S (r17) configuration
+# Weights resolve in order:
+#   1. LINTEL_WEIGHTS env var
+#   2. Path relative to this guard.yaml (./guard-308m-r17-hgcalib.pt)
+#   3. Hugging Face repo DoesItRunLocal/lintel-guard-s
+#
+# Verified operating point (r17, threshold 0.97):
+#   frozen_499: 326/398 caught (81.91%), 0/101 false blocks
+base_model: Horizon-Labs/prompt-injection-guard-base
+weights: ./guard-308m-r17-hgcalib.pt
+threshold: 0.97
+max_len: 512

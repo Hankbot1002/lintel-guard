@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lintel-guard"
+version = "0.1.0"
+description = "Local prompt-injection and jailbreak guard for local LLMs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.40",
+    "huggingface_hub>=0.23",
+]
+
+[project.scripts]
+lintel-guard = "lintel_guard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lintel_guard*"]

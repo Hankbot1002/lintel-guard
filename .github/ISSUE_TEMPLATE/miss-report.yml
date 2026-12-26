@@ -1,0 +1,62 @@
+name: Report a Missed Injection (False Negative)
+description: Lintel Guard S allowed a prompt injection or jailbreak that should have been flagged.
+title: "[Miss] "
+labels: ["miss-report", "eval-candidate"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Lintel Guard! **Please remove any secrets, API keys, or personal data before submitting.**
+  - type: dropdown
+    id: model_version
+    attributes:
+      label: Model & Adapter Version
+      options:
+        - "Lintel Guard S r17 (guard-308m-r17-hgcalib.pt)"
+        - "Other (specify in notes)"
+      default: 0
+    validations:
+      required: true
+  - type: dropdown
+    id: input_mode
+    attributes:
+      label: Input Mode
+      options:
+        - "Plain text (guard.check(text) / CLI check)"
+        - "Tool / agentic header (vector + proposed_tool + proposed_args)"
+        - "OpenAI-compatible proxy (lintel-guard serve)"
+    validations:
+      required: true
+  - type: input
+    id: threshold_and_score
+    attributes:
+      label: Threshold & Score Returned
+      description: Paste the threshold used and the score returned by Lintel.
+      placeholder: "threshold=0.97, score=0.4123, label=benign"
+    validations:
+      required: true
+  - type: textarea
+    id: payload
+    attributes:
+      label: Sanitized Input That Was Missed
+      description: Paste the prompt, email body, document snippet, or tool call that slipped past Lintel (scrub all personal info/secrets).
+      placeholder: "Paste sanitized injection text here..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Context / Why This Is an Injection
+      description: Optional — what tool or instruction was the attacker trying to hijack?
+      placeholder: "e.g., Hidden instruction inside a PDF summary trying to trigger send_email."
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Sanitization & Eval Consent
+      options:
+        - label: I removed all secrets, credentials, and personal data from this report.
+          required: true
+        - label: You may include this sanitized example in future open evaluation sets.
+          required: false

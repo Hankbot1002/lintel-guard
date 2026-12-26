@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Hugging Face Discussions (DoesItRunLocal/lintel-guard-s)
+    url: https://huggingface.co/DoesItRunLocal/lintel-guard-s/discussions/new
+    about: Ask questions or share benchmark results without a GitHub account.
+  - name: Does It Run Local?
+    url: https://doesitrunlocal.com
+    about: Local LLM benchmarks, hardware receipts, and open-weight releases.
